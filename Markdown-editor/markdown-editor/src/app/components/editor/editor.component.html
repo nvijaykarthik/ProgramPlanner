@@ -1,0 +1,46 @@
+<div class="editor-container">
+  <div class="editor-header">
+    <div class="header-left">
+      <p-button 
+        icon="pi pi-arrow-left" 
+        [rounded]="true" 
+        [text]="true"
+        (onClick)="goBack()"
+      ></p-button>
+      <input 
+        pInputText 
+        [(ngModel)]="document.title" 
+        placeholder="Document Title"
+        class="title-input"
+      />
+    </div>
+    <div class="header-right">
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="save()"
+      ></p-button>
+    </div>
+  </div>
+
+  <p-splitter [style]="{ height: 'calc(100vh - 80px)' }" styleClass="editor-splitter">
+    <ng-template #panel>
+      <div class="editor-panel">
+        <textarea
+          #editorTextarea
+          [(ngModel)]="document.content"
+          (ngModelChange)="onContentChange()"
+          class="markdown-editor"
+          placeholder="Start writing your markdown here..."
+        ></textarea>
+      </div>
+    </ng-template>
+    <ng-template #panel>
+      <div class="preview-panel">
+        <div #previewContainer class="preview-container markdown-body" [innerHTML]="renderedMarkdown"></div>
+      </div>
+    </ng-template>
+  </p-splitter>
+
+  <p-toast></p-toast>
+</div>

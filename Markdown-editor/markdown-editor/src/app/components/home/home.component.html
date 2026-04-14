@@ -1,0 +1,41 @@
+<div class="home-container">
+  <div class="header">
+    <h1>Markdown Editor</h1>
+    <p-button 
+      label="New Document" 
+      icon="pi pi-plus" 
+      (onClick)="createNew()"
+    ></p-button>
+  </div>
+
+  <p-table [value]="documents" [tableStyle]="{ 'min-width': '50rem' }">
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 30%">Title</th>
+        <th>Preview</th>
+        <th style="width: 120px">Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-document>
+      <tr>
+        <td>{{ document.title }}</td>
+        <td class="preview-cell">{{ getPreview(document.content) }}</td>
+        <td>
+          <p-button 
+            icon="pi pi-pencil" 
+            [rounded]="true" 
+            [text]="true"
+            (onClick)="editDocument(document.id)"
+          ></p-button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="3" class="empty-message">
+          No documents found. Click "New Document" to create one.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1",
+    "title": "Welcome to Markdown Editor",
+    "content": "# Welcome! :tada:\n\nThis is a simple markdown editor built with Angular 21.\n\n## Features\n- Real-time preview\n- Emoji support :rocket:\n- Mermaid diagrams :chart_with_upwards_trend:\n\n## Try it out\n\n```mermaid\ngraph TD\n    A[Start] --> B{Decision}\n    B -->|Yes| C[Do Something]\n    B -->|No| D[Do Something Else]\n    C --> E[End]\n    D --> E\n```\n\nHappy writing! :writing_hand:",
+    "createdAt": "2024-01-01T10:00:00Z",
+    "updatedAt": "2024-01-01T10:00:00Z"
+  },
+  {
+    "id": "2",
+    "title": "Sample Document",
+    "content": "# Sample Document\n\nThis is a **sample markdown** document with various formatting options.\n\n### Code Example\n\n```typescript\nfunction hello() {\n  console.log('Hello, World!');\n}\n```\n\n### Lists\n\n- Item 1\n- Item 2\n- Item 3\n\n### Quote\n\n> This is a blockquote\n\nEdit this document to see changes in real-time!",
+    "createdAt": "2024-01-02T10:00:00Z",
+    "updatedAt": "2024-01-02T10:00:00Z"
+  }
+]
